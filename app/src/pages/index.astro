@@ -1,26 +1,67 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 
-const posts = await getCollection('blog');
+const posts = await getCollection("poetry");
+const media = await getCollection("media");
+
+const sortedPosts = [...media].sort((a, b) => {
+	const dateA = a.data.date?.valueOf() ?? 0;
+	const dateB = b.data.date?.valueOf() ?? 0;
+	return dateB - dateA;
+});
+
+const postsByFolder = Object.groupBy(sortedPosts, (post) => {
+	const parts = post.id.split("/");
+	return parts.length > 1 ? parts[0] : "other";
+});
 ---
 
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="stylesheet" href="/style.css" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>wittyswords</title>
 	</head>
 	<body>
-		<h1>wittyswords</h1>
-		<ul>
-			{posts.map((post) => (
-				<li>
-				<a href={`/blog/${post.id}`}>{post.data.title}</a>
-				</li>
-			))}
-		</ul>
+		<h1 class="unifrakturmaguntia-regular">wittyswords</h1>
+		<div class="body-container">
+			<h2>media</h2>
+			<ul>
+				{Object.entries(postsByFolder).map(([folder, folderPosts]) => (
+					<section>
+						<h3 class="capitalize">{folder}</h3>
+						<ul>
+							{folderPosts?.map((post) => (
+								<li>
+									<a href={`/media/${post.id}`}>
+										{post.data.item || post.id}
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
+			</ul>
+		</div>
+		<div class="body-container">
+			<h2>poems</h2>
+			<ul>
+				{posts
+					.sort((a, b) => {
+						const dateA = a.data.date?.valueOf() ?? 0;
+						const dateB = b.data.date?.valueOf() ?? 0;
+						return dateB - dateA;
+					})
+					.map((post) => (
+						<li>
+							<a href={`/poetry/${post.id}`}>{post.data.title}</a>
+						</li>
+					))}
+			</ul>
+		</div>
 	</body>
 </html>

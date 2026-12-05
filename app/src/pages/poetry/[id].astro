@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('poetry');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{post.data.title}</title>
+  </head>
+  <body>
+    <div class="body-container">
+      <article class="poem">
+        <h1 class="unifrakturmaguntia-regular">{post.data.title}</h1>
+        <p class="unifrakturmaguntia-regular">{post.data.date.toLocaleDateString()} | {post.data.tags?.join(', ') || 'No tags'}</p>
+        <hr />
+        <Content />
+      </article>
+    </div>
+  </body>
+</html>
