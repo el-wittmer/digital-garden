@@ -5,4 +5,4 @@ date: 11-18-2026
 type: "Book"
 tags: ["SciFi", "Fiction"]
 ---
-Nothing here yet.
+I didn't like this one as much as I liked "Dune," but it was still a good read. 
