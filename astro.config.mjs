@@ -9,6 +9,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [mdx()],
 
+  site: 'https://el-wittmer.github.io',
+  base: '/digital-garden/',
+
   markdown: {
     processor: unified({
       remarkPlugins: [remarkBreaks],
