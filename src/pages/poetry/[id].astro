@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 
+import '../../style.css';
+
 export async function getStaticPaths() {
   const posts = await getCollection('poetry');
   return posts.map((post) => ({
@@ -16,7 +18,6 @@ const { Content } = await render(post);
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="/style.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{post.data.title}</title>

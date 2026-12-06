@@ -1,6 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 
+import '../style.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const posts = await getCollection("poetry");
 const media = await getCollection("media");
 
@@ -19,9 +23,8 @@ const postsByFolder = Object.groupBy(sortedPosts, (post) => {
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="stylesheet" href="/style.css" />
+		<link rel="icon" type="image/svg+xml" href="`${base}/favicon.svg`" />
+		<link rel="icon" href="`${base}/favicon.ico`" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>wittyswords</title>
@@ -37,7 +40,7 @@ const postsByFolder = Object.groupBy(sortedPosts, (post) => {
 						<ul>
 							{folderPosts?.map((post) => (
 								<li>
-									<a href={`/media/${post.id}`}>
+									<a href={`${base}/media/${post.id}`}>
 										{post.data.item || post.id}
 									</a>
 								</li>
@@ -58,7 +61,7 @@ const postsByFolder = Object.groupBy(sortedPosts, (post) => {
 					})
 					.map((post) => (
 						<li>
-							<a href={`/poetry/${post.id}`}>{post.data.title}</a>
+							<a href={`${base}/poetry/${post.id}`}>{post.data.title}</a>
 						</li>
 					))}
 			</ul>

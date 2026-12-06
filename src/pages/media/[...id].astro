@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 
+import '../../style.css'; 
+
 export async function getStaticPaths() {
   const media = await getCollection('media');
   return media.map((item) => ({
@@ -15,7 +17,6 @@ const { Content } = await render(media);
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" href="/style.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{media.data.item}</title>
