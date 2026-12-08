@@ -31,8 +31,9 @@ const postsByFolder = Object.groupBy(sortedPosts, (post) => {
 	</head>
 	<body>
 		<h1 class="unifrakturmaguntia-regular">wittyswords</h1>
+		<p>Welcome to my digital garden - an exploraratory space cataloging things I've been engaging with. This site is an active work in progrees.</p>
 		<div class="body-container">
-			<h2>media</h2>
+			<h2>media logging / journaling</h2>
 			<ul>
 				{Object.entries(postsByFolder).map(([folder, folderPosts]) => (
 					<section>
@@ -51,7 +52,8 @@ const postsByFolder = Object.groupBy(sortedPosts, (post) => {
 			</ul>
 		</div>
 		<div class="body-container">
-			<h2>poems</h2>
+			<h2>poems (original work)</h2>
+			<p>I've been writing poetry on-and-off since 2017. Here's a shortlist.</p>
 			<ul>
 				{posts
 					.sort((a, b) => {
