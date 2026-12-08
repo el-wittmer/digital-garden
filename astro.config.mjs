@@ -8,8 +8,8 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   integrations: [mdx()],
 
-  site: 'https://el-wittmer.github.io',
-  base: '/digital-garden/',
+  site: 'https://wittywords.com',
+  base: '/',
 
   markdown: {
     processor: unified({
