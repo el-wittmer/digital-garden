@@ -8,7 +8,6 @@ There's something to be said about speaking things into existence.
 
 Have a good night. 
 Drive home safe. 
-I am not a waste of space. 
 
 In the beginning,
 the Word was spoken
